@@ -33,7 +33,7 @@ _publish mode:
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
     mkdir "$tmp/site"
     git archive HEAD | tar x -C "$tmp/site"
-    {{jekyll}} build --quiet --source "$tmp/site/blog_jekyll" --destination "$tmp/blog" 2>"$tmp/log" \
+    {{jekyll}} build --quiet --disable-disk-cache --source "$tmp/site/blog_jekyll" --destination "$tmp/blog" 2>"$tmp/log" \
       || { cat "$tmp/log"; echo "✗ blog build failed: nothing published"; exit 1; }
     [ -s "$tmp/blog/index.html" ] || { echo "✗ the built blog has no index.html: nothing published"; exit 1; }
     # compare by content (-c), not date: every file in the temp folder is new
